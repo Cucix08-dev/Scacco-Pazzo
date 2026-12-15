@@ -4,17 +4,17 @@ const pieceAssetPaths = {}
 for (const set of ['default-set', 'eclipse-set', 'frutta-verdura-set', 'medieval-set']) {
     for (const color of ['white', 'black']) {
         for (const name of ['pawn', 'queen', 'king', 'knight', 'rook', 'bishop']) {
-            const path = `/imgs/${set}/${color}/${name}.svg`
+            const path = `imgs/${set}/${color}/${name}.svg`
             pieceAssetPaths[path] = path
         }
     }
 }
 const PIECE_ASSETS = import.meta.env?.BASE_URL
-    ? import.meta.glob('/imgs/*/{white,black}/*.svg', {
+    ? Object.fromEntries(Object.entries(import.meta.glob('../imgs/*/{white,black}/*.svg', {
         eager: true,
         query: '?url',
         import: 'default',
-    })
+    })).map(([path, url]) => [path.replace(/^\.\.\//, ''), url]))
     : pieceAssetPaths
 const STORAGE_KEY = 'casa-scacchi-game-v1'
 const ROTATION_STORAGE_KEY = 'casa-scacchi-auto-rotate-v1'
@@ -51,7 +51,7 @@ const faviconPieceNames = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn']
 let previousFaviconPath = null
 
 function animateFavicon() {
-    const faviconPaths = faviconPieceNames.map((pieceName) => `/imgs/${pieceSet}/white/${pieceName}.svg`)
+    const faviconPaths = faviconPieceNames.map((pieceName) => `imgs/${pieceSet}/white/${pieceName}.svg`)
     const availablePaths = faviconPaths.filter((path) => path !== previousFaviconPath)
     previousFaviconPath = availablePaths[Math.floor(Math.random() * availablePaths.length)]
     faviconLink.href = PIECE_ASSETS[previousFaviconPath]
@@ -157,7 +157,7 @@ function renderBoard() {
             const pieceName = piece ? PIECE_NAMES[piece.type] : ''
             const pieceId = piece ? `piece-${pieceColor}-${pieceName}-${square}` : ''
             const pieceImage = piece
-                ? `<img id="${pieceId}" class="piece piece-${pieceColor}" src="${PIECE_ASSETS[`/imgs/${pieceSet}/${pieceColor}/${pieceName}.svg`]}" alt="" aria-hidden="true" draggable="false">`
+                ? `<img id="${pieceId}" class="piece piece-${pieceColor}" src="${PIECE_ASSETS[`imgs/${pieceSet}/${pieceColor}/${pieceName}.svg`]}" alt="" aria-hidden="true" draggable="false">`
                 : ''
 
             squares.push(`<button class="${classes.join(' ')}" tabindex="${focusedSquare === square ? '0' : '-1'}" data-square="${square}" aria-label="${square}${piece ? `, ${pieceColor === 'white' ? 'bianco' : 'nero'} ${PIECE_LABELS[piece.type]}` : ', casella vuota'}" aria-pressed="${selectedSquare === square}" type="button">${col === 0 ? `<span class="coordinate rank-coordinate">${8 - row}</span>` : ''}${row === 7 ? `<span class="coordinate file-coordinate">${FILES[col]}</span>` : ''}${pieceImage}</button>`)
