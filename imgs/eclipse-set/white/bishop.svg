@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f3edda">
+    <title>White bishop</title>
+    <path d="M50 10c-12 13-21 23-21 36 0 9 5 16 12 23h18c7-7 12-14 12-23 0-13-9-23-21-36Z" />
+    <path d="m59 20-20 29 5 4 20-29-5-4Z" fill="#c5a15a" />
+    <path d="M35 70h30l8 7H27l8-7Zm-10 9h50l6 8H19l6-8Z" />
+    <path d="M34 59h32" fill="none" stroke="#c5a15a" stroke-width="3" stroke-linecap="round" />
+    <path d="M19 89h62v5H19z" />
+</svg>

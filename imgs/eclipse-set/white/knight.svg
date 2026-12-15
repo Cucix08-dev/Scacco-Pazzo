@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f3edda">
+    <title>White knight</title>
+    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI Symbol, DejaVu Sans, serif" font-size="95">&#x265E;</text>
+    <path d="M39 68c7 3 15 4 22 2" fill="none" stroke="#c5a15a" stroke-width="2" stroke-linecap="round" />
+    <path d="M39 86h22" fill="none" stroke="#c5a15a" stroke-width="2.5" stroke-linecap="round" />
+    <path d="m50 77 3 3-3 3-3-3 3-3Z" fill="#c5a15a" />
+</svg>

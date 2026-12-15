@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>Carrot pawn</title>
+    <path d="M50 34c-5-13-3-21 2-27 4 9 5 15 1 27 9-12 17-15 24-14-5 10-12 16-27 20Z" fill="#4f9b55" />
+    <path d="M50 34c-9-13-17-16-24-14 5 10 12 16 27 20Z" fill="#75b957" />
+    <path d="M27 39c12-10 34-10 46 0L53 91c-2 5-4 5-6 0L27 39Z" fill="#f28b32" />
+    <path d="m35 49 12 4m-7 7 11 4m-6 8 8 4" fill="none" stroke="#d86a25" stroke-width="3" stroke-linecap="round" />
+</svg>

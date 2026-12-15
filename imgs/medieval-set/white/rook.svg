@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>White medieval rook</title>
+    <path d="M24 78h52l6 8v7H18v-7l6-8Z" fill="#a88c59" stroke="#51422d" stroke-width="2" />
+    <path d="M29 73V43h42v30H29Z" fill="#e8dfc7" stroke="#51422d" stroke-width="3" />
+    <path d="M24 44V23h12v8h9v-8h11v8h9v-8h11v21H24Z" fill="#d4c6a5" stroke="#51422d" stroke-width="3" stroke-linejoin="round" />
+    <path d="M38 52v14m12-14v14m12-14v14" stroke="#a88c59" stroke-width="4" />
+    <path d="M24 43h52" stroke="#c59a45" stroke-width="4" />
+</svg>

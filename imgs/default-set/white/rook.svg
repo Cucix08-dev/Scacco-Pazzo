@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f2f0e9">
+    <title>Rook</title>
+    <path d="M22 17h13v10h10V17h10v10h10V17h13v21H22V17Z" />
+    <path d="M28 41h44l-4 29H32l-4-29Z" />
+    <path d="M24 73h52l5 8H19l5-8Zm-5 12h62v7H19v-7Z" />
+</svg>

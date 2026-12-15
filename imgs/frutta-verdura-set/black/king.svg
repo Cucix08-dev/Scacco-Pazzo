@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>Apple king</title>
+    <path d="M51 34c-12-12-32-7-37 10-6 19 6 44 24 47 7 1 11-3 16-3s10 4 17 2c18-4 29-29 22-47-6-16-25-21-42-9Z" fill="#dc3945" />
+    <path d="M50 36c-3-14 1-24 10-31 2 12-1 22-10 31Z" fill="#65422f" />
+    <path d="M55 22c9-11 20-12 29-7-5 10-14 14-29 7Z" fill="#55a24d" />
+    <path d="M29 49c-2 12 2 22 8 28" fill="none" stroke="#f37670" stroke-width="4" stroke-linecap="round" />
+</svg>

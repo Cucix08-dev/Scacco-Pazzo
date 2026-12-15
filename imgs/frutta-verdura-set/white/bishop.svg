@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>Mushroom bishop</title>
+    <path d="M43 47h14l8 39H35l8-39Z" fill="#f2dfbf" />
+    <path d="M17 49c2-20 15-34 33-34s31 14 33 34H17Z" fill="#bd7650" />
+    <path d="M24 49c9 7 43 7 52 0" fill="none" stroke="#f1c39a" stroke-width="4" stroke-linecap="round" />
+    <circle cx="36" cy="34" r="4" fill="#f2dfbf" />
+    <circle cx="56" cy="25" r="4" fill="#f2dfbf" />
+    <circle cx="68" cy="38" r="3" fill="#f2dfbf" />
+</svg>

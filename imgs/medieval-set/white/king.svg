@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>White medieval king</title>
+    <path d="M23 78h54l6 8v7H17v-7l6-8Z" fill="#a88c59" stroke="#51422d" stroke-width="2" />
+    <path d="M31 73c6-13 5-22 0-32h38c-5 10-6 19 0 32H31Z" fill="#e8dfc7" stroke="#51422d" stroke-width="3" />
+    <path d="M28 42 32 25l10 8 8-16 8 16 10-8 4 17H28Z" fill="#c59a45" stroke="#51422d" stroke-width="3" stroke-linejoin="round" />
+    <path d="M46 9h8v9h9v7h-9v9h-8v-9h-9v-7h9V9Z" fill="#e8dfc7" stroke="#51422d" stroke-width="2" />
+    <path d="M36 58h28" stroke="#a88c59" stroke-width="4" />
+</svg>

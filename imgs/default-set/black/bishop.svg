@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#252a26">
+    <title>Bishop</title>
+    <path d="M50 12c-11 12-20 21-20 34 0 10 6 17 12 23h16c6-6 12-13 12-23 0-13-9-22-20-34Z" />
+    <path d="m58 22-18 25 6 4 18-25-6-4Z" fill="#f2f0e9" />
+    <path d="M34 70h32l8 7H26l8-7Zm-10 10h52l5 7H19l5-7Z" />
+    <path d="M19 89h62v5H19z" />
+</svg>

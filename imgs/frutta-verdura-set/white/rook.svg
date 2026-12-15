@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>Corn rook</title>
+    <path d="M49 14c-19 15-24 40-13 64 6 12 22 12 28 0 11-24 6-49-13-64Z" fill="#f3c83c" />
+    <path d="M49 18v61M39 25l9 54M59 25l-9 54M32 39l16 40M66 39 51 79" fill="none" stroke="#e5a928" stroke-width="3" />
+    <path d="M48 79c-18-4-27-16-29-34 16 5 25 15 30 31-2-22 4-37 19-48 5 19 1 35-16 51 14-8 26-9 38-2-11 14-25 18-42 12Z" fill="#55a44f" />
+</svg>

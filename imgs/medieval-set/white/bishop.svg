@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>White medieval archer bishop</title>
+    <path d="M25 78h50l7 8v7H18v-7l7-8Z" fill="#a88c59" stroke="#51422d" stroke-width="2" />
+    <path d="M36 74V57l-7-8 7-5 4-10h20l4 10 7 5-7 8v17H36Z" fill="#e8dfc7" stroke="#51422d" stroke-width="3" stroke-linejoin="round" />
+    <path d="M35 41c0-14 6-22 15-22s15 8 15 22l-7 8H42l-7-8Z" fill="#d4c6a5" stroke="#51422d" stroke-width="3" />
+    <path d="M40 39h20M50 49v23" fill="none" stroke="#a88c59" stroke-width="3" />
+    <path d="M19 18c-12 17-12 39 0 56M19 18l7 4M19 74l7-4" fill="none" stroke="#7a542a" stroke-width="4" stroke-linecap="round" />
+    <path d="M19 18v56M16 45h28m-8-4 8 4-8 4" fill="none" stroke="#c59a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="m61 52 10-10 8 8-10 10-8-8Z" fill="#c59a45" stroke="#51422d" stroke-width="2" />
+    <path d="M66 58 61 68v-8l5-2Z" fill="#a88c59" />
+</svg>

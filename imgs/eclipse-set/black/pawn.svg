@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#252c32">
+    <title>Black pawn</title>
+    <circle cx="50" cy="22" r="12" />
+    <path d="M43 36c0 10-10 16-15 32h44c-5-16-15-22-15-32a18 18 0 0 1-14 0Z" />
+    <path d="M37 54h26M33 64h34" fill="none" stroke="#c5a15a" stroke-width="3" stroke-linecap="round" />
+    <path d="M23 72h54l5 8v7H18v-7l5-8Zm-5 12h64v7H18v-7Z" />
+</svg>

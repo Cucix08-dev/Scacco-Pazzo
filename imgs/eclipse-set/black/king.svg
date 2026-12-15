@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#252c32">
+    <title>Black king</title>
+    <path d="M46 8h8v13h13v8H54v13h-8V29H33v-8h13V8Z" fill="#c5a15a" />
+    <path d="M37 42h26c0 10 5 15 12 23l5 8H20l5-8c7-8 12-13 12-23Z" />
+    <path d="M36 58h28" fill="none" stroke="#c5a15a" stroke-width="3" stroke-linecap="round" />
+    <path d="M24 74h52l5 7v7H19v-7l5-7Zm-5 12h62v6H19v-6Z" />
+</svg>

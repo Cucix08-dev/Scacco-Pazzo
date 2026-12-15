@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <title>White medieval pawn knight</title>
+    <path d="M26 78h48l7 8v7H19v-7l7-8Z" fill="#a88c59" stroke="#51422d" stroke-width="2" />
+    <path d="M34 74V57l-7-8 7-5 4-10h24l4 10 7 5-7 8v17H34Z" fill="#e8dfc7" stroke="#51422d" stroke-width="3" stroke-linejoin="round" />
+    <path d="M32 43V31c0-12 8-20 18-20s18 8 18 20v12l-7 8H39l-7-8Z" fill="#d4c6a5" stroke="#51422d" stroke-width="3" stroke-linejoin="round" />
+    <path d="M37 34h26v12H37z" fill="#51422d" />
+    <path d="M40 35h20v3H40zM48 35h4v17h-4z" fill="#c59a45" />
+    <path d="M32 42h7v10h-7m36-10h-7v10h7" fill="#c9b991" stroke="#51422d" stroke-width="2" />
+    <path d="M37 59h26M42 67h16" stroke="#a88c59" stroke-width="3" />
+</svg>

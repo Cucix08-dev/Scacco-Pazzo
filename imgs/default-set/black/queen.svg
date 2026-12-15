@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#252a26">
+    <title>Queen</title>
+    <path d="m20 37 17 13 13-27 13 27 17-13-7 34H27l-7-34Z" />
+    <circle cx="20" cy="29" r="6" />
+    <circle cx="50" cy="18" r="6" />
+    <circle cx="80" cy="29" r="6" />
+    <path d="M28 73h44l5 7H23l5-7Zm-5 11h54v6H23v-6Z" />
+</svg>
