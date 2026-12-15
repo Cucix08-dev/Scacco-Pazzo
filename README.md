@@ -2,15 +2,9 @@
 
 Una partita di scacchi per due persone sullo stesso dispositivo. Non servono account: la partita viene salvata nel browser.
 
-## Avvio
+## Gioca online
 
-Puoi avviare la cartella del progetto con un server statico come Live Server in VS Code.
-
-In alternativa, con [Node.js](https://nodejs.org/) installato, esegui `npm.cmd install` e poi `npm.cmd run dev`. Apri l'indirizzo locale mostrato da Vite, di solito `http://localhost:5173`.
-
-Apri il sito tramite l'indirizzo del server scelto. Non aprire `index.html` direttamente con doppio clic.
-
-Per generare la versione statica usa `npm.cmd run build`; i file pronti vengono creati nella cartella `dist`.
+Apri [Scacco Pazzo su GitHub Pages](https://cucix08-dev.github.io/Scacco-Pazzo/).
 
 ## Comandi
 
