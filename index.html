@@ -6,7 +6,7 @@
         <meta name="theme-color" content="#101513" />
         <meta name="description" content="Una partita di scacchi in locale, da giocare in due sullo stesso PC." />
         <link id="animated-favicon" rel="icon" type="image/svg+xml" href="/imgs/default-set/white/king.svg" />
-        <title>Scacchi in locale</title>
+        <title>Scacco Pazzo</title>
         <script>
             try {
                 const themePreference = localStorage.getItem('casa-scacchi-theme-v1') || 'system'
@@ -22,9 +22,9 @@
     <body>
         <div class="app-shell">
             <header class="topbar">
-                <a class="brand" href="#" aria-label="Scacchi in locale, home">
+                <a class="brand" href="#" aria-label="Scacco Pazzo, home">
                     <span class="brand-mark" aria-hidden="true">&#x265e;</span>
-                    <span>CASA <span class="brand-light">SCACCHI</span></span>
+                    <span>SCACCO <span class="brand-light">PAZZO</span></span>
                 </a>
                 <span class="local-badge"><span class="status-dot"></span> PARTITA LOCALE</span>
             </header>
@@ -53,12 +53,7 @@
                 </aside>
 
                 <section class="board-column" aria-label="Scacchiera">
-                    <div class="turn-card board-turn-card" id="turn-card" aria-live="polite">
-                        <span class="turn-label">TOCCA A</span>
-                        <div class="turn-main"><span class="turn-piece" id="turn-piece">&#x2654;</span><span id="turn-name">Bianchi</span></div>
-                        <span class="check-label" id="check-label"></span>
-                    </div>
-                    <div class="player player-top" id="black-player">
+                    <div class="player player-top" id="black-player" role="group" aria-label="Neri, Giocatore 2">
                         <div class="avatar black-avatar">&#x265a;</div>
                         <div class="player-copy"><span class="player-name">Neri</span><span class="player-caption">Giocatore 2</span></div>
                         <div class="captured" id="black-captured" aria-label="Pezzi neri catturati"></div>
@@ -66,10 +61,14 @@
                     </div>
 
                     <div class="board-frame">
-                        <div class="board" id="board" role="grid" aria-label="Scacchiera degli scacchi"></div>
+                        <div class="board" id="board" role="group" aria-label="Scacchiera degli scacchi. Usa i tasti freccia per spostarti tra le caselle e Invio per selezionare un pezzo." aria-describedby="board-help"></div>
                     </div>
 
-                    <div class="player player-bottom" id="white-player">
+                    <p class="board-help" id="board-help">Clicca un pezzo e poi la casella di arrivo, oppure trascinalo. Puoi annullare l’ultima mossa o selezionare una mossa nello storico per rivederla.</p>
+                    <p class="game-status" id="game-status" hidden></p>
+                    <p class="visually-hidden" id="game-announcement" aria-live="polite" aria-atomic="true"></p>
+
+                    <div class="player player-bottom" id="white-player" role="group" aria-label="Bianchi, Giocatore 1">
                         <div class="avatar white-avatar">&#x2654;</div>
                         <div class="player-copy"><span class="player-name">Bianchi</span><span class="player-caption">Giocatore 1</span></div>
                         <div class="captured" id="white-captured" aria-label="Pezzi bianchi catturati"></div>
@@ -114,6 +113,18 @@
                 <button class="button button-orientation settings-action" id="rotation-animation-toggle" type="button" aria-pressed="true">
                     <span aria-hidden="true">&#x25f7;</span> Animazione rotazione <strong id="rotation-animation-state">Attiva</strong>
                 </button>
+            </div>
+        </dialog>
+        <dialog class="game-over-dialog" id="game-over-dialog" aria-labelledby="victory-title" aria-describedby="victory-message">
+            <div class="victory-content">
+                <span class="eyebrow">PARTITA CONCLUSA</span>
+                <span class="victory-piece" id="victory-piece" aria-hidden="true">&#x2654;</span>
+                <h2 id="victory-title">Vittoria!</h2>
+                <p id="victory-message">Scacco matto.</p>
+                <div class="victory-actions">
+                    <button class="button button-secondary" id="victory-review" type="button">Rivedi la partita</button>
+                    <button class="button button-primary" id="victory-new-game" type="button">Nuova partita</button>
+                </div>
             </div>
         </dialog>
         <script type="module" src="/src/main.js"></script>

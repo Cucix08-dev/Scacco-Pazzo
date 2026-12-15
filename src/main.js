@@ -27,11 +27,13 @@ const PIECES = {
 }
 const PIECE_VALUES = { q: 9, r: 5, b: 3, n: 3, p: 1 }
 const PIECE_NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }
+const PIECE_LABELS = { k: 're', q: 'donna', r: 'torre', b: 'alfiere', n: 'cavallo', p: 'pedone' }
 const MOVE_PIECE_LABELS = { k: 'Re', q: 'Donna', r: 'Torre', b: 'Alfiere', n: 'Cavallo', p: 'Pedone' }
 const HISTORY_PREVIEW_PIECE_DURATION_MS = 230
 const FILES = 'abcdefgh'
 const chess = new Chess()
 let selectedSquare = null
+let focusedSquare = 'e2'
 let legalTargets = []
 let pendingPromotion = null
 let isAnimating = false
@@ -87,6 +89,7 @@ const boardColumnElement = document.querySelector('.board-column')
 const moveList = document.querySelector('#move-list')
 const promotionDialog = document.querySelector('#promotion-dialog')
 const settingsDialog = document.querySelector('#settings-dialog')
+const gameOverDialog = document.querySelector('#game-over-dialog')
 const themeSelect = document.querySelector('#theme-select')
 const pieceSetSelect = document.querySelector('#piece-set-select')
 const orientationSelect = document.querySelector('#orientation-select')
@@ -126,6 +129,8 @@ function syncBoardOrientation() {
 }
 
 function renderBoard() {
+    const activeSquare = document.activeElement?.dataset.square
+    if (activeSquare) focusedSquare = activeSquare
     if (!deferBoardOrientation) syncBoardOrientation()
 
     const history = chess.history({ verbose: true })
@@ -155,10 +160,11 @@ function renderBoard() {
                 ? `<img id="${pieceId}" class="piece piece-${pieceColor}" src="${PIECE_ASSETS[`/imgs/${pieceSet}/${pieceColor}/${pieceName}.svg`]}" alt="" aria-hidden="true" draggable="false">`
                 : ''
 
-            squares.push(`<button class="${classes.join(' ')}" role="gridcell" data-square="${square}" aria-label="${square}${piece ? `, ${pieceColor === 'white' ? 'bianco' : 'nero'} ${pieceName}` : ''}" aria-pressed="${selectedSquare === square}" type="button">${col === 0 ? `<span class="coordinate rank-coordinate">${8 - row}</span>` : ''}${row === 7 ? `<span class="coordinate file-coordinate">${FILES[col]}</span>` : ''}${pieceImage}</button>`)
+            squares.push(`<button class="${classes.join(' ')}" tabindex="${focusedSquare === square ? '0' : '-1'}" data-square="${square}" aria-label="${square}${piece ? `, ${pieceColor === 'white' ? 'bianco' : 'nero'} ${PIECE_LABELS[piece.type]}` : ', casella vuota'}" aria-pressed="${selectedSquare === square}" type="button">${col === 0 ? `<span class="coordinate rank-coordinate">${8 - row}</span>` : ''}${row === 7 ? `<span class="coordinate file-coordinate">${FILES[col]}</span>` : ''}${pieceImage}</button>`)
         }
     }
     boardElement.innerHTML = squares.join('')
+    if (activeSquare) boardElement.querySelector(`[data-square="${activeSquare}"]`)?.focus({ preventScroll: true })
 }
 
 function renderMoves() {
@@ -169,9 +175,10 @@ function renderMoves() {
         const selectedClass = index === pendingHistory?.selectedIndex ? ' selected-move' : ''
         const futureClass = pendingHistory && index > pendingHistory.selectedIndex ? ' future-move' : ''
         const pieceColorClass = move.color === 'w' ? 'white-move-piece' : 'black-move-piece'
-        return `<button class="move-row${latestClass}${selectedClass}${futureClass}" type="button" data-move-index="${index}" aria-pressed="${index === pendingHistory?.selectedIndex}"><span class="move-number">${moveLabel}</span><span class="move-details"><span class="move-piece ${pieceColorClass}" aria-label="${MOVE_PIECE_LABELS[move.piece]}" title="${MOVE_PIECE_LABELS[move.piece]}">${PIECES[move.color][move.piece]}</span><span class="move-coordinates">${move.from} <span aria-hidden="true">&rarr;</span> ${move.to}</span></span></button>`
+        const colorLabel = move.color === 'w' ? 'Bianco' : 'Nero'
+        return `<button class="move-row${latestClass}${selectedClass}${futureClass}" type="button" data-move-index="${index}" aria-label="Mossa ${moveLabel}, ${colorLabel}: ${move.san}. Seleziona per rivedere la partita da questa mossa." aria-pressed="${index === pendingHistory?.selectedIndex}"><span class="move-number">${moveLabel}</span><span class="move-details"><span class="move-piece ${pieceColorClass}" aria-hidden="true" title="${MOVE_PIECE_LABELS[move.piece]}">${PIECES[move.color][move.piece]}</span><span class="move-coordinates">${move.from} <span aria-hidden="true">&rarr;</span> ${move.to}</span></span></button>`
     })
-    moveList.innerHTML = rows.length ? rows.join('') : '<div class="empty-moves">Le mosse appariranno qui.</div>'
+    moveList.innerHTML = rows.length ? rows.reverse().join('') : '<div class="empty-moves">Le mosse appariranno qui.</div>'
     if (pendingHistory) {
         const selectedMove = moveList.querySelector(`[data-move-index="${pendingHistory.selectedIndex}"]`)
         if (selectedMove) {
@@ -183,8 +190,8 @@ function renderMoves() {
             else if (moveRect.bottom > listRect.bottom) moveList.scrollTop += moveRect.bottom - listRect.bottom
         }
     } else {
-        moveList.scrollTop = moveList.scrollHeight
-        moveList.scrollLeft = moveList.scrollWidth
+        moveList.scrollTop = 0
+        moveList.scrollLeft = 0
     }
     const count = moves.length
     document.querySelector('#move-count').textContent = `${count} ${count === 1 ? 'mossa' : 'mosse'}`
@@ -326,36 +333,42 @@ function renderCaptured() {
 function renderStatus() {
     const gameOver = chess.isGameOver()
     const turn = chess.turn()
-    const turnCard = document.querySelector('#turn-card')
-    const turnName = document.querySelector('#turn-name')
-    const turnPiece = document.querySelector('#turn-piece')
-    const checkLabel = document.querySelector('#check-label')
     const whitePlayer = document.querySelector('#white-player')
     const blackPlayer = document.querySelector('#black-player')
+    const gameStatus = document.querySelector('#game-status')
+    const announcement = document.querySelector('#game-announcement')
+    const checkmate = chess.isCheckmate()
+    const draw = !checkmate && chess.isDraw()
+    const winner = turn === 'w' ? 'Neri' : 'Bianchi'
+    const currentPlayer = turn === 'w' ? 'Bianchi' : 'Neri'
+    let statusText = ''
+
+    if (checkmate) statusText = `Scacco matto. Vincono i ${winner}.`
+    else if (chess.isStalemate()) statusText = 'Patta per stallo.'
+    else if (chess.isThreefoldRepetition()) statusText = 'Patta per ripetizione della posizione.'
+    else if (chess.isInsufficientMaterial()) statusText = 'Patta per materiale insufficiente.'
+    else if (draw) statusText = 'Partita patta.'
+    else if (chess.isCheck()) statusText = `Scacco ai ${currentPlayer.toLowerCase()}.`
+
+    gameStatus.textContent = checkmate ? '' : statusText
+    gameStatus.hidden = checkmate || !statusText
+    announcement.textContent = checkmate || draw
+        ? statusText
+        : `${statusText ? `${statusText} ` : ''}Tocca ai ${currentPlayer}.`
+
+    if (checkmate && !pendingHistory && !gameOverDialog.open) {
+        const winnerColor = turn === 'w' ? 'b' : 'w'
+        const winner = winnerColor === 'w' ? 'Bianchi' : 'Neri'
+        document.querySelector('#victory-title').textContent = `Vincono i ${winner}!`
+        document.querySelector('#victory-piece').textContent = PIECES[winnerColor].k
+        gameOverDialog.dataset.winner = winnerColor === 'w' ? 'white' : 'black'
+        gameOverDialog.showModal()
+    }
 
     whitePlayer.classList.toggle('is-turn', !gameOver && turn === 'w')
     blackPlayer.classList.toggle('is-turn', !gameOver && turn === 'b')
-    turnCard.classList.toggle('game-over', gameOver)
-    checkLabel.className = 'check-label'
-
-    if (chess.isCheckmate()) {
-        turnName.textContent = `Vincono i ${turn === 'w' ? 'Neri' : 'Bianchi'}`
-        turnPiece.textContent = '\u265b'
-        checkLabel.textContent = 'SCACCO MATTO'
-        checkLabel.classList.add('visible', 'mate')
-    } else if (chess.isStalemate() || chess.isThreefoldRepetition() || chess.isInsufficientMaterial() || chess.isDraw()) {
-        turnName.textContent = 'Patta'
-        turnPiece.textContent = '\u{1f91d}'
-        checkLabel.textContent = chess.isStalemate() ? 'STALLO' : 'PARTITA PATTA'
-        checkLabel.classList.add('visible')
-    } else {
-        turnName.textContent = turn === 'w' ? 'Bianchi' : 'Neri'
-        turnPiece.textContent = turn === 'w' ? '\u2654' : '\u265a'
-        if (chess.isCheck()) {
-            checkLabel.textContent = 'SCACCO'
-            checkLabel.classList.add('visible', 'check')
-        }
-    }
+    whitePlayer.setAttribute('aria-label', `Bianchi, Giocatore 1${!gameOver && turn === 'w' ? ', turno attuale' : ''}${checkmate && turn === 'w' ? ', partita persa per scacco matto' : ''}${draw ? ', partita patta' : ''}`)
+    blackPlayer.setAttribute('aria-label', `Neri, Giocatore 2${!gameOver && turn === 'b' ? ', turno attuale' : ''}${checkmate && turn === 'b' ? ', partita persa per scacco matto' : ''}${draw ? ', partita patta' : ''}`)
     document.querySelector('#undo-move').disabled = chess.history().length === 0 || Boolean(pendingHistory)
     document.querySelector('#new-game').disabled = Boolean(pendingHistory)
     document.querySelector('#new-game').classList.toggle('finished', gameOver)
@@ -576,6 +589,7 @@ boardElement.addEventListener('click', (event) => {
     const squareElement = event.target.closest('[data-square]')
     if (!squareElement || chess.isGameOver() || isAnimating || pendingHistory) return
     const square = squareElement.dataset.square
+    focusedSquare = square
     const piece = chess.get(square)
 
     if (selectedSquare && legalTargets.includes(square)) {
@@ -590,6 +604,31 @@ boardElement.addEventListener('click', (event) => {
         legalTargets = []
         renderBoard()
     }
+})
+
+boardElement.addEventListener('keydown', (event) => {
+    const squareElement = event.target.closest('[data-square]')
+    if (!squareElement) return
+    const deltas = {
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
+    }
+    const delta = deltas[event.key]
+    if (!delta) return
+    event.preventDefault()
+
+    const [row, col] = [8 - Number(squareElement.dataset.square[1]), FILES.indexOf(squareElement.dataset.square[0])]
+    const direction = boardElement.classList.contains('flipped') ? -1 : 1
+    const nextRow = row + delta[0] * direction
+    const nextCol = col + delta[1] * direction
+    if (nextRow < 0 || nextRow > 7 || nextCol < 0 || nextCol > 7) return
+    focusedSquare = squareName(nextRow, nextCol)
+    boardElement.querySelectorAll('[data-square]').forEach((square) => {
+        square.tabIndex = square.dataset.square === focusedSquare ? 0 : -1
+    })
+    boardElement.querySelector(`[data-square="${focusedSquare}"]`)?.focus({ preventScroll: true })
 })
 
 boardElement.addEventListener('pointerdown', (event) => {
@@ -735,14 +774,20 @@ document.querySelector('#undo-move').addEventListener('click', () => {
     playMoveAnimations(animationPlans, shouldFlipAfterUndo ? syncBoardOrientation : undefined)
 })
 
-document.querySelector('#new-game').addEventListener('click', () => {
+function startNewGame() {
     if (isAnimating || pendingHistory) return
+    if (gameOverDialog.open) gameOverDialog.close()
     chess.reset()
     selectedSquare = null
     legalTargets = []
     persistGame()
     render()
-})
+}
+
+document.querySelector('#new-game').addEventListener('click', startNewGame)
+document.querySelector('#victory-new-game').addEventListener('click', startNewGame)
+document.querySelector('#victory-review').addEventListener('click', () => gameOverDialog.close())
+gameOverDialog.addEventListener('cancel', (event) => event.preventDefault())
 
 moveList.addEventListener('click', (event) => {
     const moveRow = event.target.closest('[data-move-index]')

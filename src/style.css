@@ -57,7 +57,7 @@ body {
     font-weight:400;
     color:#939a91
 }
-.local-badge,.eyebrow,.footer,.turn-label {
+.local-badge,.eyebrow,.footer {
     font-family:'DM Mono',monospace;
     font-size:10px;
     letter-spacing:.12em
@@ -78,8 +78,8 @@ body {
 .game-layout {
     flex:1;
     display:grid;
-    grid-template-columns:minmax(180px,220px) minmax(430px,620px);
-    grid-template-areas:"header header" "history board";
+    grid-template-columns:minmax(430px,620px) minmax(180px,220px);
+    grid-template-areas:"header header" "board history";
     justify-content:center;
     align-items:center;
     column-gap:clamp(24px,3vw,38px);
@@ -112,7 +112,40 @@ body {
     order:2
 }
 .board-column.black-view #black-player {
+    order:5
+}
+.board-column.black-view .board-help {
     order:3
+}
+.board-column.black-view .game-status {
+    order:4
+}
+.board-help {
+    margin:8px 9px 0;
+    color:#aab2a8;
+    font-size:12px;
+    line-height:1.5
+}
+.game-status {
+    margin:6px 9px 0;
+    color:#e4b374;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.4
+}
+.game-status[hidden] {
+    display:none
+}
+.visually-hidden {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0
 }
 .player {
     display:flex;
@@ -219,6 +252,11 @@ body {
 }
 .square:hover {
     filter:brightness(1.09)
+}
+.square:focus-visible {
+    z-index:2;
+    outline:3px solid #f3cf62;
+    outline-offset:-4px
 }
 .square.last-move.light {
     background:#e5df91
@@ -439,10 +477,6 @@ body {
     padding:0 12px;
     white-space:nowrap
 }
-.board-turn-card {
-    margin-top:0;
-    margin-bottom:8px
-}
 .panel-heading .eyebrow {
     color:var(--green)
 }
@@ -459,59 +493,6 @@ h1,h2,p {
 .panel-heading p {
     font-size:13px;
     color:#9da49b
-}
-.turn-card {
-    margin-top:27px;
-    padding:17px 19px;
-    background:#19211c;
-    border:1px solid #2e3930;
-    border-radius:5px;
-    position:relative;
-    min-height:91px
-}
-.turn-card:before {
-    content:'';
-    position:absolute;
-    left:0;
-    top:15px;
-    bottom:15px;
-    width:2px;
-    background:#a6c38a
-}
-.turn-card.game-over:before {
-    background:#d6a86a
-}
-.turn-label {
-    color:#909a8d;
-    font-size:9px
-}
-.turn-main {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-top:3px;
-    font-size:18px;
-    font-weight:600
-}
-.turn-piece {
-    font-size:26px;
-    line-height:1
-}
-.check-label {
-    display:none;
-    position:absolute;
-    right:17px;
-    top:18px;
-    font-family:'DM Mono',monospace;
-    font-size:9px;
-    letter-spacing:.06em;
-    color:#e48a70
-}
-.check-label.visible {
-    display:block
-}
-.check-label.mate {
-    color:#e4b374
 }
 .moves-section {
     margin-top:27px
@@ -772,6 +753,68 @@ h1,h2,p {
     font:12px 'DM Sans',sans-serif;
     cursor:pointer
 }
+.game-over-dialog {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    max-width:none;
+    max-height:none;
+    margin:0;
+    padding:28px;
+    border:0;
+    background:radial-gradient(ellipse at 50% 40%,#1d2920 0%,#101513 68%);
+    color:#f2f0e9
+}
+.game-over-dialog[open] {
+    display:grid;
+    place-items:center
+}
+.game-over-dialog::backdrop {
+    background:#080b09;
+    backdrop-filter:blur(6px)
+}
+.victory-content {
+    width:min(440px,100%);
+    display:grid;
+    justify-items:center;
+    text-align:center
+}
+.victory-content .eyebrow {
+    color:var(--green)
+}
+.victory-piece {
+    display:grid;
+    place-items:center;
+    width:104px;
+    height:104px;
+    margin:28px 0 15px;
+    border:1px solid #465940;
+    border-radius:50%;
+    background:#202b22;
+    color:#f2f0e9;
+    font:74px 'DejaVu Sans','Segoe UI Symbol',serif
+}
+.game-over-dialog[data-winner="black"] .victory-piece {
+    color:#aab3a4
+}
+.victory-content h2 {
+    margin:0;
+    font:500 clamp(32px,7vw,46px) 'Playfair Display',serif
+}
+.victory-content p {
+    margin:10px 0 28px;
+    color:#aab2a8;
+    font-size:14px
+}
+.victory-actions {
+    width:min(320px,100%);
+    display:grid;
+    gap:10px
+}
+.victory-actions .button {
+    height:48px
+}
 .settings-dialog {
     width:min(440px,calc(100% - 32px));
     padding:24px;
@@ -857,19 +900,15 @@ h1,h2,p {
         justify-self:center
     }
     .history-panel .move-list {
-        height:98px;
-        display:flex;
-        flex-direction:row;
-        align-items:stretch;
-        gap:8px;
-        overflow-x:auto;
-        overflow-y:hidden;
-        padding:4px 0 10px;
-        scroll-snap-type:x proximity;
+        height:min(30vh,220px);
+        display:block;
+        overflow-x:hidden;
+        overflow-y:auto;
+        padding:4px 0;
         scrollbar-width:auto
     }
     .history-panel .move-list::-webkit-scrollbar {
-        height:16px
+        width:10px
     }
     .history-panel .move-list::-webkit-scrollbar-track {
         border-radius:8px;
@@ -881,17 +920,12 @@ h1,h2,p {
         background:#71836d
     }
     .history-panel .move-row {
-        flex:0 0 64px;
-        display:flex;
-        flex-direction:column;
-        align-items:flex-start;
-        justify-content:space-between;
-        min-height:64px;
-        padding:4px;
-        aspect-ratio:1;
-        border:1px solid #29342d;
-        background:#171d1a;
-        scroll-snap-align:start
+        display:grid;
+        grid-template-columns:38px minmax(0,1fr);
+        min-height:36px;
+        padding:0 7px;
+        border:0;
+        background:transparent
     }
     .history-panel .move-row:nth-child(even) {
         background:#1b221e
@@ -901,17 +935,17 @@ h1,h2,p {
         border-color:#465940
     }
     .history-panel .move-details {
-        width:100%;
-        flex-direction:column;
-        align-items:flex-start;
-        justify-content:center;
-        gap:4px
+        width:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-start;
+        gap:8px
     }
     .history-panel .move-piece {
-        font-size:18px
+        font-size:16px
     }
     .history-panel .move-coordinates {
-        font-size:8px
+        font-size:11px
     }
     .history-panel .empty-moves {
         min-width:100%;
@@ -1002,24 +1036,6 @@ h1,h2,p {
         max-width:560px;
         margin:0 auto
     }
-    .history-panel .move-list {
-        height:98px
-    }
-    .turn-card {
-        margin-top:0;
-        min-height:74px;
-        padding:12px 16px
-    }
-    .turn-card:before {
-        top:12px;
-        bottom:12px
-    }
-    .turn-main {
-        font-size:16px
-    }
-    .turn-piece {
-        font-size:23px
-    }
     .moves-section {
         margin-top:15px
     }
@@ -1091,12 +1107,15 @@ h1,h2,p {
 :root[data-theme="light"] .brand-light,
 :root[data-theme="light"] .local-badge,
 :root[data-theme="light"] .footer,
+:root[data-theme="light"] .board-help,
 :root[data-theme="light"] .player-caption,
 :root[data-theme="light"] .captured,
-:root[data-theme="light"] .turn-label,
 :root[data-theme="light"] .move-count,
 :root[data-theme="light"] .move-number {
     color:#667064
+}
+:root[data-theme="light"] .game-status {
+    color:#76511f
 }
 :root[data-theme="light"] .status-dot {
     background:#537b43;
@@ -1118,16 +1137,6 @@ h1,h2,p {
 :root[data-theme="light"] .game-header {
     background:#ffffffc9;
     border-color:#d8dfd5
-}
-:root[data-theme="light"] .turn-card {
-    background:#f8faf6;
-    border-color:#d8dfd5
-}
-:root[data-theme="light"] .turn-card:before {
-    background:#537b43
-}
-:root[data-theme="light"] .turn-card.game-over:before {
-    background:#ad7a36
 }
 :root[data-theme="light"] .move-row {
     color:#30372f
@@ -1178,6 +1187,7 @@ h1,h2,p {
     color:#537b43
 }
 :root[data-theme="light"] .promotion-dialog,
+:root[data-theme="light"] .game-over-dialog,
 :root[data-theme="light"] .settings-dialog {
     background:#fbfcf9;
     border-color:#cfd8cb;
@@ -1185,8 +1195,23 @@ h1,h2,p {
     box-shadow:0 25px 90px #1c281a30
 }
 :root[data-theme="light"] .promotion-dialog::backdrop,
+:root[data-theme="light"] .game-over-dialog::backdrop,
 :root[data-theme="light"] .settings-dialog::backdrop {
     background:#18201766
+}
+:root[data-theme="light"] .game-over-dialog {
+    background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#edf0e9 68%)
+}
+:root[data-theme="light"] .victory-piece {
+    border-color:#c5d2bd;
+    background:#e9efe5;
+    color:#537b43
+}
+:root[data-theme="light"] .game-over-dialog[data-winner="black"] .victory-piece {
+    color:#53604f
+}
+:root[data-theme="light"] .victory-content p {
+    color:#667064
 }
 :root[data-theme="light"] .promotion-choice,
 :root[data-theme="light"] .theme-setting select {
